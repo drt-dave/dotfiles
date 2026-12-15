@@ -74,6 +74,14 @@ inoremap <silent><expr> <TAB>
       \ getline('.')[col('.')-2] =~# '\s' ? "\<TAB>" : coc#refresh()
 let g:coc_snippet_next = '<tab>'
 let g:coc_disable_startup_warning = 1
+" CoC code navigation
+nmap <silent> gd <Plug>(coc-definition)
+nmap <silent> gr <Plug>(coc-references)
+nmap <silent> gy <Plug>(coc-type-definition)
+nnoremap <silent> K :call CocActionAsync('doHover')<CR>
+nmap <leader>rn <Plug>(coc-rename)
+nmap <silent> [d <Plug>(coc-diagnostic-prev)
+nmap <silent> ]d <Plug>(coc-diagnostic-next)
 " NERDTree auto-refresh (simplified)
 autocmd BufEnter NERD_tree_* normal R
 "Emmet shortcuts
